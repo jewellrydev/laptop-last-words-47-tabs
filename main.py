@@ -1,9 +1,15 @@
-import os
+from pathlib import Path
 
-ENTRY = "Save yourselves. I'm taking all 47 tabs and the unsaved document with me."
+LINE = "No charger, no mercy: your 47 tabs and unsaved doc die with me."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
-print(ENTRY)
-print(len(ENTRY))
+
+def main() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(LINE + "\n", encoding="utf-8")
+    print(LINE)
+    print(len(LINE))
+
+
+if __name__ == "__main__":
+    main()
